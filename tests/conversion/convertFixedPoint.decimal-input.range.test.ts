@@ -84,7 +84,7 @@ const nearRangeInputs = [
 ];
 
 function convertNearRangeInput(
-  input: (typeof nearRangeInputs)[number],
+  input: typeof nearRangeInputs[number],
   roundingMode: RoundingModeType,
 ): ReturnType<typeof convertFixedPoint> {
   return convertFixedPoint({

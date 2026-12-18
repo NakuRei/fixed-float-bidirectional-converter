@@ -4,11 +4,11 @@ export const InputFormat = {
   Hexadecimal: 'hexadecimal',
 } as const;
 
-export type InputFormatType = (typeof InputFormat)[keyof typeof InputFormat];
+export type InputFormatType = typeof InputFormat[keyof typeof InputFormat];
 
-export type BitPatternFormat
-  = | typeof InputFormat.Binary
-    | typeof InputFormat.Hexadecimal;
+export type BitPatternFormat =
+  | typeof InputFormat.Binary
+  | typeof InputFormat.Hexadecimal;
 
 /*
  * Named after IEEE 754's rounding-direction attributes; ties-to-positive is
@@ -24,7 +24,7 @@ export const RoundingMode = {
   Exact: 'exact',
 } as const;
 
-export type RoundingModeType = (typeof RoundingMode)[keyof typeof RoundingMode];
+export type RoundingModeType = typeof RoundingMode[keyof typeof RoundingMode];
 
 export const OverflowMode = {
   Error: 'error',
@@ -32,7 +32,7 @@ export const OverflowMode = {
   Wrap: 'wrap',
 } as const;
 
-export type OverflowModeType = (typeof OverflowMode)[keyof typeof OverflowMode];
+export type OverflowModeType = typeof OverflowMode[keyof typeof OverflowMode];
 
 export type OverflowAction = 'saturated' | 'wrapped';
 
