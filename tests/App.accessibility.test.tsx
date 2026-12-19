@@ -70,7 +70,10 @@ describe('Accessible converter controls', () => {
     ['0', '0', true, true],
     ['9007199254740991', '1', true, true],
   ])('associates bit count errors for %s + %s with the affected fields', (
-    integerValue, fractionalValue, integerInvalid, fractionalInvalid,
+    integerValue,
+    fractionalValue,
+    integerInvalid,
+    fractionalInvalid,
   ) => {
     render(<App />);
     const integerBits = screen.getByRole('textbox', { name: 'Integer Bits:' });
@@ -112,7 +115,9 @@ describe('Accessible converter controls', () => {
     [InputFormat.Hexadecimal, 'GG', /characters other than 0-9 and A-F/u],
     [InputFormat.Hexadecimal, 'F', /digit count should be 2/u],
   ])('associates the error for %s input %j and clears it after correction', (
-    inputFormat, invalidValue, errorDescription,
+    inputFormat,
+    invalidValue,
+    errorDescription,
   ) => {
     render(<App />);
     fireEvent.change(screen.getByRole('combobox', { name: 'Input Format' }), {
@@ -183,7 +188,8 @@ describe('Accessible converter controls', () => {
     ['Fractional Bits:', ''],
     ['Fractional Bits:', '01001101'],
   ])('keeps %j errors with initial pattern %j until correction', (
-    bitCountName, initialPattern,
+    bitCountName,
+    initialPattern,
   ) => {
     render(<App />);
     const input = screen.getByRole('textbox', {

@@ -64,19 +64,31 @@ describe('overflow boundaries', () => {
       inputString,
     }));
   })))('$overflowMode $integer signed=$isSigned from $inputFormat', ({
-    integer, isSigned, overflowMode, expected, action, inputFormat, inputString,
+    integer,
+    isSigned,
+    overflowMode,
+    expected,
+    action,
+    inputFormat,
+    inputString,
   }) => {
     const bits = expected < 0 ? expected + 256 : expected;
-    const input = { ...format,
+    const input = {
+      ...format,
       isSigned,
       overflowMode,
-      inputString };
+      inputString,
+    };
     const outcome = inputFormat === InputFormat.Decimal
-      ? convertFixedPoint({ ...input,
+      ? convertFixedPoint({
+        ...input,
         inputFormat,
-        roundingMode: RoundingMode.Exact })
-      : convertFixedPoint({ ...input,
-        inputFormat });
+        roundingMode: RoundingMode.Exact,
+      })
+      : convertFixedPoint({
+        ...input,
+        inputFormat,
+      });
     expect(outcome).toEqual({
       status: 'success',
       ...integer === expected ? {} : { overflowAction: action },
@@ -94,8 +106,10 @@ describe('overflow boundaries', () => {
           status: 'exact',
           value: (expected / 16).toString(),
         },
-        [inputFormat]: { status: 'original',
-          value: inputString },
+        [inputFormat]: {
+          status: 'original',
+          value: inputString,
+        },
       },
     });
   });

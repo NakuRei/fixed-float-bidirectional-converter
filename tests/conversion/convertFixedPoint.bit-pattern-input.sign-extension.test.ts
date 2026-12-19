@@ -87,7 +87,10 @@ describe('convertFixedPoint bit pattern input sign extension', () => {
     ['F', 1, 1, false],
     ['AB', 3, 2, false],
   ] as const)('rejects excess value bits in %s for %i.%i signed=%s', (
-    inputString, integerBits, fractionalBits, isSigned,
+    inputString,
+    integerBits,
+    fractionalBits,
+    isSigned,
   ) => {
     expect(convertFixedPoint({
       overflowMode: OverflowMode.Error,

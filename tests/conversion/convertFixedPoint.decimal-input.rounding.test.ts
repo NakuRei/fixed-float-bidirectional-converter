@@ -64,7 +64,8 @@ describe('convertFixedPoint decimal input rounding', () => {
     ['0.0312499999999999999999999999', '00'],
     ['-0.0312499999999999999999999999', '00'],
   ])('rounds %s to nearest, breaking ties to even', (
-    inputString, hexString,
+    inputString,
+    hexString,
   ) => {
     expectRoundedHexadecimal(inputString, RoundingMode.TiesToEven, hexString);
   });
@@ -86,7 +87,8 @@ describe('convertFixedPoint decimal input rounding', () => {
     ['0.0312499999999999999999999999', '00'],
     ['-0.0312499999999999999999999999', '00'],
   ])('rounds %s to nearest, breaking ties away from zero', (
-    inputString, hexString,
+    inputString,
+    hexString,
   ) => {
     expectRoundedHexadecimal(inputString, RoundingMode.TiesToAway, hexString);
   });
@@ -108,7 +110,8 @@ describe('convertFixedPoint decimal input rounding', () => {
     ['0.0312499999999999999999999999', '00'],
     ['-0.0312499999999999999999999999', '00'],
   ])('rounds %s to nearest, breaking ties toward positive infinity', (
-    inputString, hexString,
+    inputString,
+    hexString,
   ) => {
     expectRoundedHexadecimal(
       inputString,
@@ -199,7 +202,10 @@ describe('convertFixedPoint decimal input rounding', () => {
     [RoundingMode.TowardPositive, '', '01', '00000001'],
     [RoundingMode.TowardPositive, '-', '00', '00000000'],
   ])('rounds an extremely small value in %s mode (sign "%s") to %s', (
-    roundingMode, sign, hexString, binaryString,
+    roundingMode,
+    sign,
+    hexString,
+    binaryString,
   ) => {
     const inputString = `${sign}1e-999999999999999999999`;
     expect(convertFixedPoint({
@@ -238,7 +244,9 @@ describe('convertFixedPoint decimal input rounding', () => {
     [RoundingMode.TowardNegative, '80', '7E'],
     [RoundingMode.TowardPositive, '81', '7F'],
   ])('rounds ties at the range edges in %s mode to %s and %s', (
-    roundingMode, negativeHexString, positiveHexString,
+    roundingMode,
+    negativeHexString,
+    positiveHexString,
   ) => {
     expectRoundedHexadecimal('-7.96875', roundingMode, negativeHexString);
     expectRoundedHexadecimal('7.90625', roundingMode, positiveHexString);

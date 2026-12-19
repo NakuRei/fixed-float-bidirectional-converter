@@ -52,7 +52,10 @@ it.each([
     'wrapped',
   ],
 ])('shows %s even when the stored value exceeds Float64', (
-  overflowMode, inputString, binary, action,
+  overflowMode,
+  inputString,
+  binary,
+  action,
 ) => {
   render(<App />);
   for (const [name, value] of [
@@ -94,7 +97,10 @@ it.each([
     'wrapped',
   ],
 ])('preserves Float64 rounding with %s', (
-  overflowMode, inputString, decimal, action,
+  overflowMode,
+  inputString,
+  decimal,
+  action,
 ) => {
   render(<App />);
   for (const [name, value] of [
@@ -133,7 +139,12 @@ it.each([
     '10000000',
   ],
 ] as const)('selects overflow for %s', (
-  inputFormat, inputLabel, inputString, outputLabel, saturated, wrapped,
+  inputFormat,
+  inputLabel,
+  inputString,
+  outputLabel,
+  saturated,
+  wrapped,
 ) => {
   render(<App />);
   const overflow = screen.getByRole('combobox', { name: 'Overflow' });
@@ -174,7 +185,8 @@ it.each([
 });
 
 it.each([OverflowMode.Saturate, OverflowMode.Wrap])(
-  'preserves precision labels with %s', (overflowMode) => {
+  'preserves precision labels with %s',
+  (overflowMode) => {
     render(<App />);
     fireEvent.change(screen.getByRole('combobox', { name: 'Overflow' }), {
       target: { value: overflowMode },

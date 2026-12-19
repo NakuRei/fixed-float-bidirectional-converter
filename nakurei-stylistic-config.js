@@ -7,17 +7,12 @@ export default defineConfig(
       '@stylistic': stylistic,
     },
     rules: {
-      // 括弧の前後の改行を強制
-      '@stylistic/array-bracket-newline': ['error', { multiline: true }],
-      // 括弧内のスペースを禁止
-      '@stylistic/array-bracket-spacing': ['error', 'never'],
-      // 配列要素間の改行ルールを統一
-      '@stylistic/array-element-newline': ['error', 'consistent'],
       // アロー関数に必ず括弧をつける
       '@stylistic/arrow-parens': ['error', 'always'],
       // アロー関数の前後に必ずスペース
       '@stylistic/arrow-spacing': [
-        'error', {
+        'error',
+        {
           before: true,
           after: true,
         },
@@ -30,7 +25,8 @@ export default defineConfig(
       '@stylistic/comma-dangle': ['error', 'always-multiline'],
       // カンマの後に必ずスペース
       '@stylistic/comma-spacing': [
-        'error', {
+        'error',
+        {
           before: false,
           after: true,
         },
@@ -43,12 +39,8 @@ export default defineConfig(
       '@stylistic/dot-location': ['error', 'property'],
       // ファイルの最後で必ず改行(LF)
       '@stylistic/eol-last': ['error', 'always'],
-      // 関数の引数を改行スタイルの統一
-      '@stylistic/function-call-argument-newline': ['error', 'consistent'],
       // 関数名と引数の括弧の間にスペースを禁止
       '@stylistic/function-call-spacing': ['error', 'never'],
-      // 関数の引数の改行スタイルを統一
-      '@stylistic/function-paren-newline': ['error', 'consistent'],
       // generator関数のスペースを強制
       '@stylistic/generator-star-spacing': [
         'error',
@@ -127,7 +119,8 @@ export default defineConfig(
       ],
       // JSXの複数行を括弧で囲む
       '@stylistic/jsx-wrap-multilines': [
-        'error', {
+        'error',
+        {
           declaration: 'parens-new-line',
           assignment: 'parens-new-line',
           return: 'parens-new-line',
@@ -150,7 +143,8 @@ export default defineConfig(
       ],
       // キーワードの前後にスペースを強制
       '@stylistic/keyword-spacing': [
-        'error', {
+        'error',
+        {
           before: true,
           after: true,
         },
@@ -173,6 +167,16 @@ export default defineConfig(
       ],
       // クラスメンバーの間に空行を強制
       '@stylistic/lines-between-class-members': ['error', 'always'],
+      '@stylistic/list-style': [
+        'error',
+        {
+          overrides: {
+            ObjectExpression: {
+              singleLine: { maxItems: 1 },
+            },
+          },
+        },
+      ],
       // 1行の文字数を80文字に制限
       '@stylistic/max-len': [
         'error',
@@ -186,7 +190,8 @@ export default defineConfig(
       '@stylistic/max-statements-per-line': ['error', { max: 1 }],
       // 区切り文字のスタイルをセミコロンに統一
       '@stylistic/member-delimiter-style': [
-        'error', {
+        'error',
+        {
           multiline: {
             delimiter: 'semi',
             requireLast: true,
@@ -245,12 +250,6 @@ export default defineConfig(
       '@stylistic/no-trailing-spaces': 'error',
       // ドットや括弧の前のスペースを禁止
       '@stylistic/no-whitespace-before-property': 'error',
-      // 中括弧の改行スタイルを強制
-      '@stylistic/object-curly-newline': ['error', { consistent: true }],
-      // オブジェクトリテラルの中括弧のスペースを強制
-      '@stylistic/object-curly-spacing': ['error', 'always'],
-      // オブジェクトリテラルのプロパティの改行スタイルを強制
-      '@stylistic/object-property-newline': 'error',
       // 改行時の演算子の位置を強制
       '@stylistic/operator-linebreak': ['error', 'before'],
       // ブロックの前後に空行を入れない
@@ -263,9 +262,9 @@ export default defineConfig(
       '@stylistic/rest-spread-spacing': ['error', 'never'],
       // セミコロンを必ずつける
       '@stylistic/semi': ['error', 'always'],
-      // セミコロンの前にスペースを入れない
-      'semi-spacing': [
-        'error', {
+      '@stylistic/semi-spacing': [
+        'error',
+        {
           before: false,
           after: true,
         },
@@ -282,7 +281,8 @@ export default defineConfig(
       '@stylistic/space-infix-ops': 'error',
       // 単語演算子の前後にスペースを強制、記号演算子の前後のスペースを禁止
       '@stylistic/space-unary-ops': [
-        'error', {
+        'error',
+        {
           words: true,
           nonwords: false,
         },
@@ -291,7 +291,8 @@ export default defineConfig(
       '@stylistic/spaced-comment': ['error', 'always'],
       // switch文のcase句とdefault句のコロン後にスペースを強制
       '@stylistic/switch-colon-spacing': [
-        'error', {
+        'error',
+        {
           after: true,
           before: false,
         },

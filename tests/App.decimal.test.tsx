@@ -96,8 +96,10 @@ describe('Decimal input in the converter', () => {
     });
     const input = screen.getByRole('textbox', { name: 'Decimal Value:' });
     expect(input).toHaveAccessibleDescription(/decimal value/u);
-    expect(screen.getByRole('option', { name: 'Decimal',
-      selected: true }))
+    expect(screen.getByRole('option', {
+      name: 'Decimal',
+      selected: true,
+    }))
       .toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Result' }))
       .not.toBeInTheDocument();

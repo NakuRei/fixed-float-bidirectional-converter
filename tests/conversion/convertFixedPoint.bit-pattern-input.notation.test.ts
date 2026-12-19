@@ -61,7 +61,8 @@ describe('convertFixedPoint bit pattern input notation', () => {
     ['0X4d', '0X4d'],
     [' 4D\r\n', '4D'],
   ])('accepts hexadecimal pattern %j as original %j', (
-    inputString, original,
+    inputString,
+    original,
   ) => {
     expect(convertFixedPoint({
       ...bitPatternInput,
@@ -151,7 +152,10 @@ describe('convertFixedPoint bit pattern input notation', () => {
     [InputFormat.Binary, '0b', 8, 0],
     [InputFormat.Hexadecimal, '0x', 2, 0],
   ] as const)('rejects %s length of %j', (
-    inputFormat, inputString, expected, actual,
+    inputFormat,
+    inputString,
+    expected,
+    actual,
   ) => {
     expectInvalidConversion({
       ...bitPatternInput,

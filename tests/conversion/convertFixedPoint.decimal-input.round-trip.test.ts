@@ -20,9 +20,7 @@ const decimalInput = {
 
 function expectEncodingAndDecoding(
   input: ConversionInput,
-  expected: { binary: string;
-    hexadecimal: string;
-    float64: Float64Result; },
+  expected: { binary: string; hexadecimal: string; float64: Float64Result },
   fixedPointStatus: 'exact' | 'rounded',
 ): void {
   expect(convertFixedPoint(input)).toEqual({
@@ -158,7 +156,8 @@ describe('convertFixedPoint decimal input round trip', () => {
     ['1e309', 10n ** 309n],
     ['-1e309', (1n << 1028n) - (10n ** 309n)],
   ] as const)('preserves %s when Float64 overflows', (
-    inputString, unsignedInteger,
+    inputString,
+    unsignedInteger,
   ) => {
     expectEncodingAndDecoding({
       ...decimalInput,
@@ -178,7 +177,9 @@ describe('convertFixedPoint decimal input round trip', () => {
     ['', `${'0'.repeat(1100)}1`, `${'0'.repeat(275)}1`],
     ['-', '1'.repeat(1101), 'F'.repeat(276)],
   ])('preserves exact %s2^-1100 when Float64 underflows', (
-    sign, binaryString, hexString,
+    sign,
+    binaryString,
+    hexString,
   ) => {
     expectEncodingAndDecoding({
       ...decimalInput,

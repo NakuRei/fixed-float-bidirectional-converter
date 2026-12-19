@@ -35,7 +35,12 @@ describe('convertFixedPoint decimal input encoding', () => {
     ['-1', 1, 0, true, 'F', '1'],
     ['1', 1, 0, false, '1', '1'],
   ])('encodes %s with %i.%i bits, signed=%s', (
-    inputString, integerBits, fractionalBits, isSigned, hexString, binaryString,
+    inputString,
+    integerBits,
+    fractionalBits,
+    isSigned,
+    hexString,
+    binaryString,
   ) => {
     expect(convertFixedPoint({
       ...decimalInput,
