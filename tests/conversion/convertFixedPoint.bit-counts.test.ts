@@ -129,7 +129,9 @@ describe('convertFixedPoint bit counts', () => {
       },
     ],
   ])('rejects bit counts %s + %s with an empty bit pattern', (
-    integerBitsString, fractionalBitsString, diagnostic,
+    integerBitsString,
+    fractionalBitsString,
+    diagnostic,
   ) => {
     expectInvalidConversion({
       ...bitPatternInput,

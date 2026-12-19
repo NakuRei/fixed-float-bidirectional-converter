@@ -84,7 +84,7 @@ const nearRangeInputs = [
 ];
 
 function convertNearRangeInput(
-  input: (typeof nearRangeInputs)[number],
+  input: typeof nearRangeInputs[number],
   roundingMode: RoundingModeType,
 ): ReturnType<typeof convertFixedPoint> {
   return convertFixedPoint({
@@ -215,7 +215,10 @@ describe('convertFixedPoint decimal input range', () => {
     ['0.5', true, '0', '1'],
     ['1e999999999999999999999', true],
   ])('rejects %s in every mode, signed=%s', (
-    inputString, isSigned, integerBitsString = '4', fractionalBitsString = '4',
+    inputString,
+    isSigned,
+    integerBitsString = '4',
+    fractionalBitsString = '4',
   ) => {
     for (const roundingMode of Object.values(RoundingMode)) {
       expect(convertFixedPoint({

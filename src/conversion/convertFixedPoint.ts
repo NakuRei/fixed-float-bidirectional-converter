@@ -63,8 +63,13 @@ function convertFixedPointPattern(
   format: FixedPointFormat,
   overflowMode: OverflowModeType,
 ): ConversionOutcome {
+  const { totalBits, isSigned } = format;
   const pattern = parseBitPattern(
-    inputString, inputFormat, format.totalBits, format.isSigned, overflowMode,
+    inputString,
+    inputFormat,
+    totalBits,
+    isSigned,
+    overflowMode,
   );
   if (pattern.status === 'invalid') {
     return pattern;
@@ -86,17 +91,13 @@ function convertFixedPointPattern(
         ? original
         : {
           status: 'exact',
-          value: formatBitPattern(
-            integer, InputFormat.Hexadecimal, format.totalBits,
-          ),
+          value: formatBitPattern(integer, InputFormat.Hexadecimal, totalBits),
         },
       binary: inputFormat === InputFormat.Binary
         ? original
         : {
           status: 'exact',
-          value: formatBitPattern(
-            integer, InputFormat.Binary, format.totalBits,
-          ),
+          value: formatBitPattern(integer, InputFormat.Binary, totalBits),
         },
       decimal: decodeFixedPointFloat64(integer, format.fractionalBits),
     },
@@ -126,13 +127,17 @@ function convertDecimalFixedPoint(
       hexadecimal: {
         status,
         value: formatBitPattern(
-          encoding.integer, InputFormat.Hexadecimal, format.totalBits,
+          encoding.integer,
+          InputFormat.Hexadecimal,
+          format.totalBits,
         ),
       },
       binary: {
         status,
         value: formatBitPattern(
-          encoding.integer, InputFormat.Binary, format.totalBits,
+          encoding.integer,
+          InputFormat.Binary,
+          format.totalBits,
         ),
       },
       decimal: {
@@ -167,9 +172,15 @@ export function convertFixedPoint(input: ConversionInput): ConversionOutcome {
   }
   return input.inputFormat === InputFormat.Decimal
     ? convertDecimalFixedPoint(
-      inputString, format, input.roundingMode, input.overflowMode,
+      inputString,
+      format,
+      input.roundingMode,
+      input.overflowMode,
     )
     : convertFixedPointPattern(
-      inputString, input.inputFormat, format, input.overflowMode,
+      inputString,
+      input.inputFormat,
+      format,
+      input.overflowMode,
     );
 }

@@ -25,7 +25,10 @@ describe('Conversion precision in the UI', () => {
     ['0.1', '02', '00000010', 'rounded'],
     ['-0.1', 'FE', '11111110', 'rounded'],
   ])('labels the conversion results for decimal input %s', (
-    input, hexadecimal, binary, precision,
+    input,
+    hexadecimal,
+    binary,
+    precision,
   ) => {
     renderDecimalInput('4', '4');
     fireEvent.change(screen.getByRole('textbox', { name: 'Decimal Value:' }), {
@@ -111,7 +114,8 @@ describe('Conversion precision in the UI', () => {
     [InputFormat.Hexadecimal, '0CCCCCCCCCCCCD'],
     [InputFormat.Binary, `0000${'1100'.repeat(12)}1101`],
   ])('clears decimal rounding when switching to %s input', (
-    inputFormat, pattern,
+    inputFormat,
+    pattern,
   ) => {
     renderDecimalInput('1', '55');
     const status = screen.getByRole('status');

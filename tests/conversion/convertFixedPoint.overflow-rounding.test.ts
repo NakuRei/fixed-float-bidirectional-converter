@@ -1,6 +1,8 @@
 import { expect, it } from 'vitest';
 import {
-  InputFormat, OverflowMode, RoundingMode,
+  InputFormat,
+  OverflowMode,
+  RoundingMode,
 } from '../../src/conversion/contracts';
 import { convertFixedPoint } from '../../src/conversion/convertFixedPoint';
 
@@ -82,23 +84,32 @@ it.each(([
   wrapBits,
   wrapAction,
 ]) => [
-  { inputString,
+  {
+    inputString,
     roundingMode,
     precision,
     overflowMode: OverflowMode.Saturate,
     hexadecimal: satHex,
     binary: satBits,
-    overflowAction: satAction },
-  { inputString,
+    overflowAction: satAction,
+  },
+  {
+    inputString,
     roundingMode,
     precision,
     overflowMode: OverflowMode.Wrap,
     hexadecimal: wrapHex,
     binary: wrapBits,
-    overflowAction: wrapAction },
+    overflowAction: wrapAction,
+  },
 ]))('rounds $inputString with $roundingMode before $overflowMode', ({
-  inputString, roundingMode, precision,
-  overflowMode, hexadecimal, binary, overflowAction,
+  inputString,
+  roundingMode,
+  precision,
+  overflowMode,
+  hexadecimal,
+  binary,
+  overflowAction,
 }) => {
   expect(convertFixedPoint({
     inputFormat: InputFormat.Decimal,
@@ -112,12 +123,18 @@ it.each(([
     status: 'success',
     ...overflowAction === undefined ? {} : { overflowAction },
     result: {
-      hexadecimal: { status: precision,
-        value: hexadecimal },
-      binary: { status: precision,
-        value: binary },
-      decimal: { status: 'original',
-        value: inputString },
+      hexadecimal: {
+        status: precision,
+        value: hexadecimal,
+      },
+      binary: {
+        status: precision,
+        value: binary,
+      },
+      decimal: {
+        status: 'original',
+        value: inputString,
+      },
     },
   });
 });

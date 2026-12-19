@@ -22,9 +22,11 @@ export function IconButton({
   return (
     <button
       aria-label={ariaLabel}
-      className={iconButtonVariants({ variant,
+      className={iconButtonVariants({
+        variant,
         size,
-        className })}
+        className,
+      })}
       disabled={disabled}
       type="button"
       {...props}

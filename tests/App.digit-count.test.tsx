@@ -24,7 +24,13 @@ it.each(([
   longLength,
   overflowMode,
 }))))('describes $shortInput with $overflowMode', ({
-  inputFormat, label, shortInput, expected, actual, longInput, longLength,
+  inputFormat,
+  label,
+  shortInput,
+  expected,
+  actual,
+  longInput,
+  longLength,
   overflowMode,
 }) => {
   render(<App />);

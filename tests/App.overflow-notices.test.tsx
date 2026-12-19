@@ -9,7 +9,10 @@ it.each([
   [OverflowMode.Saturate, '7.99', /saturated/u, true],
   [OverflowMode.Wrap, '7.99', /wrapped/u, true],
 ] as const)('announces %s for %s in the status region', (
-  overflowMode, value, message, rounded,
+  overflowMode,
+  value,
+  message,
+  rounded,
 ) => {
   render(<App />);
   fireEvent.change(screen.getByRole('combobox', { name: 'Input Format' }), {
@@ -75,7 +78,9 @@ it.each([
   ],
   [OverflowMode.Wrap, '18000000000000001', /wrapped/u],
 ] as const)('announces both %s and Float64 precision loss', (
-  overflowMode, value, message,
+  overflowMode,
+  value,
+  message,
 ) => {
   render(<App />);
   for (const [name, count] of [

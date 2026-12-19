@@ -147,7 +147,8 @@ describe('convertFixedPoint decimal input notation', () => {
     ['0b10', InputFormat.Binary],
     [' 0B10 ', InputFormat.Binary],
   ] as const)('points %j to the format its prefix denotes', (
-    inputString, prefixFormat,
+    inputString,
+    prefixFormat,
   ) => {
     const outcome = convertFixedPoint({
       ...decimalInput,

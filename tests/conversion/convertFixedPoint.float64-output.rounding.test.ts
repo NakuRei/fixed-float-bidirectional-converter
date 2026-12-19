@@ -229,7 +229,11 @@ describe('convertFixedPoint Float64 output rounding', () => {
       expectedValue: Infinity,
     },
   ] as const)('$name in both formats and sign modes', ({
-    integer, totalBits, fractionalBits, expectedValue, expectedStatus,
+    integer,
+    totalBits,
+    fractionalBits,
+    expectedValue,
+    expectedStatus,
   }) => {
     for (const isSigned of [false, true]) {
       expectFloatConversion(
@@ -255,7 +259,12 @@ describe('convertFixedPoint Float64 output rounding', () => {
 
   it('preserves unsigned bits when Float64 overflows', () => {
     expectFloatConversion(
-      (1n << 1024n) - 1n, 1024, 0, false, Infinity, 'overflow',
+      (1n << 1024n) - 1n,
+      1024,
+      0,
+      false,
+      Infinity,
+      'overflow',
     );
   });
 });

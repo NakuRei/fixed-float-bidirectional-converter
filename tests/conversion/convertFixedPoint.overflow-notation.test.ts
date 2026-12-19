@@ -24,8 +24,13 @@ describe('overflow input interpretation', () => {
     binary,
     decimal,
   }))))('reads unsigned high-bit $inputString with $overflowMode', ({
-    inputFormat, inputString, overflowMode, overflowAction,
-    hexadecimal, binary, decimal,
+    inputFormat,
+    inputString,
+    overflowMode,
+    overflowAction,
+    hexadecimal,
+    binary,
+    decimal,
   }) => {
     expect(convertFixedPoint({
       inputFormat,
@@ -75,7 +80,11 @@ describe('overflow input interpretation', () => {
     actual,
     overflowMode,
   }))))('rejects short $inputString with $overflowMode', ({
-    inputFormat, inputString, expected, actual, overflowMode,
+    inputFormat,
+    inputString,
+    expected,
+    actual,
+    overflowMode,
   }) => {
     expect(convertFixedPoint({
       inputFormat,
@@ -103,7 +112,10 @@ describe('overflow input interpretation', () => {
     [InputFormat.Binary, '0b111111111', 8, 9],
     [InputFormat.Hexadecimal, '0x0FF', 2, 3],
   ] as const)('preserves Error digit limit for %s %s', (
-    inputFormat, inputString, expected, actual,
+    inputFormat,
+    inputString,
+    expected,
+    actual,
   ) => {
     expect(convertFixedPoint({
       inputFormat,
@@ -152,8 +164,13 @@ describe('overflow input interpretation', () => {
     decimal,
     overflowMode,
   }))))('preserves padded $inputString in $overflowMode signed=$isSigned', ({
-    inputString, integerBits, fractionalBits, isSigned,
-    binary, decimal, overflowMode,
+    inputString,
+    integerBits,
+    fractionalBits,
+    isSigned,
+    binary,
+    decimal,
+    overflowMode,
   }) => {
     expect(convertFixedPoint({
       inputFormat: InputFormat.Hexadecimal,
@@ -165,12 +182,18 @@ describe('overflow input interpretation', () => {
     })).toEqual({
       status: 'success',
       result: {
-        hexadecimal: { status: 'original',
-          value: inputString },
-        binary: { status: 'exact',
-          value: binary },
-        decimal: { status: 'exact',
-          value: decimal },
+        hexadecimal: {
+          status: 'original',
+          value: inputString,
+        },
+        binary: {
+          status: 'exact',
+          value: binary,
+        },
+        decimal: {
+          status: 'exact',
+          value: decimal,
+        },
       },
     });
   });
@@ -193,25 +216,35 @@ describe('overflow input interpretation', () => {
     wrappedBits,
     wrappedValue,
   ]) => [
-    { inputString,
+    {
+      inputString,
       integerBits,
       fractionalBits,
       isSigned,
       overflowMode: OverflowMode.Saturate,
       overflowAction: 'saturated',
       binary: saturatedBits,
-      decimal: saturatedValue },
-    { inputString,
+      decimal: saturatedValue,
+    },
+    {
+      inputString,
       integerBits,
       fractionalBits,
       isSigned,
       overflowMode: OverflowMode.Wrap,
       overflowAction: 'wrapped',
       binary: wrappedBits,
-      decimal: wrappedValue },
+      decimal: wrappedValue,
+    },
   ]))('$overflowMode $inputString signed=$isSigned', ({
-    inputString, integerBits, fractionalBits, isSigned,
-    overflowMode, overflowAction, binary, decimal,
+    inputString,
+    integerBits,
+    fractionalBits,
+    isSigned,
+    overflowMode,
+    overflowAction,
+    binary,
+    decimal,
   }) => {
     expect(convertFixedPoint({
       inputFormat: InputFormat.Hexadecimal,
@@ -224,12 +257,18 @@ describe('overflow input interpretation', () => {
       status: 'success',
       overflowAction,
       result: {
-        hexadecimal: { status: 'original',
-          value: inputString },
-        binary: { status: 'exact',
-          value: binary },
-        decimal: { status: 'exact',
-          value: decimal },
+        hexadecimal: {
+          status: 'original',
+          value: inputString,
+        },
+        binary: {
+          status: 'exact',
+          value: binary,
+        },
+        decimal: {
+          status: 'exact',
+          value: decimal,
+        },
       },
     });
   });
